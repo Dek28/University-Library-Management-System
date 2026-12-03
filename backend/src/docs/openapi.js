@@ -34,8 +34,10 @@ const openapi = {
     license: { name: 'MIT' },
   },
   servers: [
-    { url: `http://localhost:${env.port}${env.apiPrefix}`, description: 'Local development' },
-    { url: `{host}${env.apiPrefix}`, description: 'Deployment', variables: { host: { default: 'https://library.example.edu' } } },
+    {
+   url: env.apiPrefix,
+   description: 'Current API server'
+},
   ],
   tags: [
     { name: 'Authentication', description: 'Sign-in, sessions and password management' },
