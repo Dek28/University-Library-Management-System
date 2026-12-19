@@ -77,6 +77,7 @@ export default function ChatAssistant() {
                 Ask about books, your loans and fines, or opening hours. For example:
                 “Is Things Fall Apart available?” Answers are written by AI, so check
                 important details with a librarian.
+                <span lang="so" className="mt-2 block">Waxaad sidoo kale su’aalaha ku weydiin kartaa Af-Soomaali.</span>
               </p>
             )}
             {messages.map((message, index) => (
