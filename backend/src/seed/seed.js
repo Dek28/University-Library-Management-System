@@ -71,7 +71,7 @@ async function seedSettings() {
       universityName: 'SOS University',
       libraryName: 'SOS University Library',
       logoUrl: await seedLogo(),
-      email: 'library@example.edu',
+      email: 'dekabdi2312@gmail.com',
       phone: '+255 700 000 000',
       address: 'University Road, Campus',
       website: 'https://library.example.edu',
