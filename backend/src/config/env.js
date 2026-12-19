@@ -80,6 +80,13 @@ const env = {
     from: process.env.MAIL_FROM || 'University Library <no-reply@localhost>',
   },
 
+  // AI library assistant (Google Gemini). Without a key the assistant stays
+  // switched off and the rest of the system is unaffected.
+  ai: {
+    apiKey: process.env.GEMINI_API_KEY || '',
+    model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+  },
+
   storage: {
     driver: process.env.STORAGE_DRIVER || 'local',
     localRoot: process.env.UPLOAD_DIR || path.resolve(__dirname, '../uploads'),

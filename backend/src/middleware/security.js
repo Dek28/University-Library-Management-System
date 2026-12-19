@@ -86,6 +86,15 @@ const refreshLimiter = makeLimiter(
 
 const uploadLimiter = makeLimiter(60, 15 * 60 * 1000, 'Too many uploads. Please slow down.');
 
+// Each question costs a call to the AI provider, so it is limited per account
+// (not per address: a whole campus may share one).
+const aiLimiter = makeLimiter(
+  20,
+  15 * 60 * 1000,
+  'You have asked a lot of questions. Please wait a few minutes.',
+  { keyGenerator: (req) => String(req.user._id) },
+);
+
 const EXPORT_FORMATS = new Set(['csv', 'pdf', 'xlsx']);
 const isExportRequest = (req) => req.method === 'GET'
   && (EXPORT_FORMATS.has(req.query.format) || /^\/reports\/[^/]+/.test(req.path));
@@ -99,5 +108,5 @@ const exportLimiter = makeLimiter(
 );
 
 module.exports = {
-  xssClean, captureClientIp, apiLimiter, authLimiter, loginLimiter, refreshLimiter, uploadLimiter, exportLimiter,
+  xssClean, captureClientIp, apiLimiter, authLimiter, loginLimiter, refreshLimiter, uploadLimiter, exportLimiter, aiLimiter,
 };

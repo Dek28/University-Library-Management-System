@@ -23,6 +23,7 @@ router.use('/notifications', require('./notification.routes'));
 router.use('/settings', settingsRouter);
 router.use('/roles', rolesRouter);
 router.use('/audit-logs', auditRouter);
+router.use('/ai', require('./ai.routes'));
 
 router.get('/', (req, res) => res.json({
   success: true,
@@ -34,7 +35,7 @@ router.get('/', (req, res) => res.json({
       'auth', 'users', 'reference', 'authors', 'resources', 'resource-copies',
       'loans', 'reservations', 'fines', 'digital-resources', 'inventory', 'purchase-orders',
       'clearance', 'reading-groups', 'dashboard', 'reports', 'notifications',
-      'settings', 'roles', 'audit-logs',
+      'settings', 'roles', 'audit-logs', 'ai',
     ],
   },
 }));

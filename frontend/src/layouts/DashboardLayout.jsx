@@ -8,6 +8,7 @@ import {
 
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
+import ChatAssistant from '../components/ChatAssistant';
 
 /**
  * Derives the browser-tab title from the matched route's handle.
@@ -113,6 +114,8 @@ export default function DashboardLayout() {
         </main>
 
       </div>
+
+      <ChatAssistant />
     </div>
   );
 }

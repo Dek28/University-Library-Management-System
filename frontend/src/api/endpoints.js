@@ -249,6 +249,12 @@ export const notificationApi = {
   broadcast: (payload) => api.post('/notifications/broadcast', payload).then(unwrap),
 };
 
+export const aiApi = {
+  status: () => api.get('/ai/status').then(unwrap),
+  // Longer timeout than usual: the AI may need several steps to answer.
+  chat: (messages) => api.post('/ai/chat', { messages }, { timeout: 60000 }).then(unwrap),
+};
+
 export const adminApi = {
   settings: () => api.get('/settings').then(unwrap),
   publicSettings: () => api.get('/settings/public').then(unwrap),
