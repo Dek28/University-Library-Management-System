@@ -33,7 +33,7 @@ function CataloguePicker({ onPick }) {
         label="Find in catalogue"
         value={term}
         onChange={(e) => setTerm(e.target.value)}
-        placeholder="Search by title or ISBN to re-order an existing book"
+        placeholder="Search by title to re-order an existing book"
         hint="Or leave this empty and type the details of a new title below."
       />
       {debounced.length >= 2 && term && (
@@ -49,7 +49,7 @@ function CataloguePicker({ onPick }) {
               >
                 <span className="text-sm font-medium text-slate-800">{r.title}</span>
                 <span className="text-xs text-slate-500">
-                  {[(r.authors || []).map((a) => a.fullName).filter(Boolean).join(', '), r.isbn].filter(Boolean).join(' · ') || 'No ISBN'}
+                  {(r.authors || []).map((a) => a.fullName).filter(Boolean).join(', ') || 'No author listed'}
                 </span>
               </button>
             </li>
@@ -75,7 +75,7 @@ function OrderLine({ line, index, onChange, onRemove, canRemove, symbol }) {
         <div className="mb-3 flex items-start justify-between gap-3 rounded-md bg-slate-50 px-3 py-2.5">
           <div className="min-w-0">
             <p className="text-sm font-medium text-slate-800">{line.title}</p>
-            <p className="text-xs text-slate-500">{[line.authors, line.isbn].filter(Boolean).join(' · ') || 'From the catalogue'}</p>
+            <p className="text-xs text-slate-500">{line.authors || 'From the catalogue'}</p>
           </div>
           <IconButton
             icon={X}
@@ -98,8 +98,7 @@ function OrderLine({ line, index, onChange, onRemove, canRemove, symbol }) {
           />
           <div className="grid gap-3 sm:grid-cols-3">
             <Input label="Title" required wrapperClassName="sm:col-span-3" value={line.title} onChange={set('title')} />
-            <Input label="Author(s)" wrapperClassName="sm:col-span-2" value={line.authors} onChange={set('authors')} placeholder="Separate with ;" />
-            <Input label="ISBN" value={line.isbn} onChange={set('isbn')} />
+            <Input label="Author(s)" wrapperClassName="sm:col-span-3" value={line.authors} onChange={set('authors')} placeholder="Separate with ;" />
           </div>
         </div>
       )}

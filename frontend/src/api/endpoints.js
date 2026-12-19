@@ -188,7 +188,8 @@ export const purchaseOrderApi = {
       const url = URL.createObjectURL(response.data);
       if (tab) tab.location.href = url;
       else window.open(url, '_blank');
-      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      // The preview tab needs this link to save the file, so keep it a while.
+      setTimeout(() => URL.revokeObjectURL(url), 10 * 60_000);
     } catch (error) {
       tab?.close();
       throw error;

@@ -5,7 +5,7 @@ const { PDFDocument, resolveLogo, COLORS } = require('./pdf');
  *
  *   [ library letterhead            |  DOCUMENT TITLE + reference table ]
  *   [ Supplier  |  Bill to  |  Order details ]
- *   [ # | Title & authors | ISBN | Qty | Rcvd | Unit price | Amount ]
+ *   [ # | Title & authors | Qty | Rcvd | Unit price | Amount ]
  *   [ Notes / Payment               |  Totals ]
  *   [ Prepared by | Approved by | Received by ]
  *
@@ -190,7 +190,6 @@ function renderOrderDocument(res, {
     const cols = [
       { header: '#', w: 22, align: 'center' },
       { header: 'Title and author(s)', w: 0 },
-      { header: 'ISBN', w: 78 },
       { header: 'Qty', w: 34, align: 'right' },
       { header: 'Rcvd', w: 34, align: 'right' },
       { header: 'Unit price', w: 66, align: 'right' },
@@ -226,7 +225,6 @@ function renderOrderDocument(res, {
       const cells = [
         String(index + 1),
         null, // title cell is drawn separately (two styles)
-        item.isbn || '-',
         String(item.quantity),
         String(item.receivedQuantity || 0),
         money(item.unitPrice),
@@ -238,7 +236,7 @@ function renderOrderDocument(res, {
           doc.font(B).fontSize(8.5).fillColor(C.text).text(item.title, x + PAD, y + PAD, { width: titleW });
           if (item.authors) doc.font(R).fontSize(7.5).fillColor(C.muted).text(item.authors, x + PAD, doc.y + 1, { width: titleW });
         } else {
-          doc.font(i === 6 ? B : R).fontSize(8.5).fillColor(C.text)
+          doc.font(i === 5 ? B : R).fontSize(8.5).fillColor(C.text)
             .text(cells[i], x + PAD, y + PAD, { width: c.w - PAD * 2, align: c.align || 'left' });
         }
         doc.rect(x, y, c.w, rowH).lineWidth(0.5).strokeColor(C.rule).stroke();

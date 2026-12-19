@@ -206,7 +206,6 @@ export default function OrderDetails() {
         </div>
       ),
     },
-    { key: 'isbn', header: 'ISBN', hideOnMobile: true, render: (row) => row.isbn || '-' },
     { key: 'quantity', header: 'Ordered', align: 'right' },
     {
       key: 'receivedQuantity',
